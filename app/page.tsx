@@ -9,7 +9,7 @@ import SubscribeForm from "@/components/SubscribeForm";
 import { HeroGreeting } from "@/components/WelcomeGate";
 
 export const metadata: Metadata = {
-  title: "寶島果香｜台灣水果誌",
+  title: "寶島果香666｜台灣水果誌",
   description: "認識台灣一年四季的代表水果：產地、產季與風味。",
 };
 
