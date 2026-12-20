@@ -33,7 +33,7 @@ type Fruit = {
 const fruits: Fruit[] = [
   {
     id: "mango",
-    name: "芒果促銷",
+    name: "芒果",
     latin: "Mangifera indica",
     variety: "愛文",
     origin: "台南玉井・屏東枋山",
