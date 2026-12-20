@@ -1,15 +1,25 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Noto_Sans_TC, Noto_Serif_TC } from "next/font/google";
 import "./globals.css";
+import LotteryButton from "@/components/LotteryButton";
+import WelcomeGate from "@/components/WelcomeGate";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+// 中文字型檔很大，不預先載入，避免拖慢首屏
+const notoSans = Noto_Sans_TC({
+  variable: "--font-noto-sans",
+  weight: ["400", "500", "700"],
+  preload: false,
+});
+
+const notoSerif = Noto_Serif_TC({
+  variable: "--font-noto-serif",
+  weight: ["500", "700", "900"],
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -20,10 +30,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      lang="zh-Hant"
+      className={`${geistSans.variable} ${notoSans.variable} ${notoSerif.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <WelcomeGate />
+        <LotteryButton />
+      </body>
     </html>
   );
 }
